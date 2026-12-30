@@ -1,6 +1,8 @@
 ![DLNA FolderView](branding/banner.png)
 
 [English](README.md) · [Instalacja i testy](LAB-PL.md) · [Budowanie](docs/development.md)
+[Testy urządzeń](docs/devices.md) · [Historia zmian](CHANGELOG.md) · [Współpraca](CONTRIBUTING.md)
+
 
 # DLNA FolderView
 

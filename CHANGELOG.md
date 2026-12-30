@@ -1,0 +1,21 @@
+# FolderView changelog
+
+[Device reports](docs/devices.md) · [Upstream credits](NOTICE.md)
+
+## Unreleased · 0.3.0 beta.1 (0.3.0.1)
+
+- Added English and Polish settings, a simulated title preview and save validation.
+- Prepared separate beta and stable catalog workflows.
+- Added bilingual installation instructions, rollback steps and a device report template.
+
+## 0.2.0 beta (0.2.0.0) · Local test build
+
+- Introduced the independent FolderView plugin identity and optional extension hiding.
+- Restricted browsing to a valid, enabled, non-admin account. Device profile selection takes precedence.
+- Retained shared DLNA routes and configuration paths. Remove the older plugin before installing this one.
+
+## 0.1.0 · Local prototype
+
+- Adapted Jellyfin DLNA v14 to browse indexed video folders with filenames and folder-first ordering.
+- Preserved the upstream playback pipeline and device profiles.
+- Used the original plugin identity. This build is outside the independent update channels.

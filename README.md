@@ -1,6 +1,8 @@
 ![DLNA FolderView](branding/banner.png)
 
 [Polski](README.pl.md) · [Install and roll back](#manual-installation) · [Build and test](docs/development.md)
+[Device reports](docs/devices.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
 
 # DLNA FolderView
 

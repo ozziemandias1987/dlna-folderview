@@ -1,0 +1,42 @@
+name: Release FolderView
+on:
+  push:
+    tags: ['v[0-9]*']
+permissions:
+  contents: read
+concurrency:
+  group: folderview-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'ozziemandias1987/jellyfin-plugin-dlna-folderview'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validate release and build
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD origin/main
+          python3 release.py check "$GITHUB_REF_NAME"
+          bash build-folderview.sh
+          node --input-type=module --check < src/Jellyfin.Plugin.Dlna/Configuration/config.js
+          bash scripts/prepare.sh "$GITHUB_REF_NAME"
+          bash scripts/catalog.sh "$GITHUB_REF_NAME" --check
+      - name: Upload matching binary, source and checksums then update one channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          flags=(--latest)
+          if [[ $(python3 release.py check "$tag") == beta ]]; then flags=(--prerelease --latest=false); fi
+          notes=$(python3 -c 'import json;print(json.load(open("release.json"))["changelog"])')
+          gh release create "$tag" --verify-tag "${flags[@]}" --title "DLNA FolderView $tag" --notes "$notes" artifacts/*.zip artifacts/manifest.json artifacts/folderview.png artifacts/SHA256SUMS
+          bash scripts/catalog.sh "$tag" --publish

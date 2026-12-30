@@ -1,9 +1,9 @@
 name: "DLNA FolderView"
 guid: "72aab0ae-7dbf-444b-8af0-822a0e074e52"
-version: 0.3.0.0
+version: 0.3.0.1
 targetAbi: "12.4.0.0"
 framework: "net10.0"
-owner: "FolderView contributors"
+owner: "ozziemandias1987"
 overview: "Indexed video folders over DLNA"
 description: >
   Independent video folder browser based on Jellyfin DLNA v14.

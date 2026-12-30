@@ -1,0 +1,9 @@
+{
+  "tag": "v0.3.0-beta.1",
+  "version": "0.3.0.1",
+  "targetAbi": "12.4.0.0",
+  "owner": "ozziemandias1987",
+  "guid": "72aab0ae-7dbf-444b-8af0-822a0e074e52",
+  "name": "DLNA FolderView",
+  "changelog": "Bilingual settings, title preview and validation. First beta prepared for the independent repository."
+}

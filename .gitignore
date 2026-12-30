@@ -332,3 +332,6 @@ ASALocalRun/
 artifacts
 .idea
 /dist/
+
+__pycache__/
+*.pyc

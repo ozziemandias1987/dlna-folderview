@@ -331,3 +331,4 @@ ASALocalRun/
 
 artifacts
 .idea
+/dist/

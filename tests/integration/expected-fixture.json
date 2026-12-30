@@ -1,0 +1,12 @@
+{
+  "": ["Concerts", "Movies", "Other", "Series"],
+  "Movies": ["Collection A", "Collection B", "001.Zeta.2020.mkv", "Atlas.2019.mkv"],
+  "Movies/Collection A": ["01.Test.2011.mp4", "02.Test.2012.mp4"],
+  "Movies/Collection B": ["001.Blue.mkv", "023.Red.mkv", "023a.Gold.mkv"],
+  "Concerts": ["Band"],
+  "Concerts/Band": ["Live & Loud.mkv", "title_t00.mkv"],
+  "Other": ["Łódź.mp4"],
+  "Series": ["Example"],
+  "Series/Example": ["Season 01"],
+  "Series/Example/Season 01": ["Example.S01E01.mkv", "Example.S01E02.mkv"]
+}

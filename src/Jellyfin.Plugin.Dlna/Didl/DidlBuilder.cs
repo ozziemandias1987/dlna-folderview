@@ -110,6 +110,8 @@ public class DidlBuilder
         _libraryManager = libraryManager;
     }
 
+    internal bool FolderView { get; init; }
+
     /// <summary>
     /// Gets the normalized DLNA media URL.
     /// </summary>
@@ -551,6 +553,11 @@ public class DidlBuilder
 
     private string GetDisplayName(BaseItem item, StubType? itemStubType, BaseItem? context, int? partNumber = null)
     {
+        if (FolderView)
+        {
+            return PhysicalFolderView.DisplayName(item);
+        }
+
         if (itemStubType.HasValue)
         {
             switch (itemStubType.Value)
@@ -787,7 +794,7 @@ public class DidlBuilder
         writer.WriteStartElement(string.Empty, "container", NsDidl);
 
         writer.WriteAttributeString("restricted", "1");
-        writer.WriteAttributeString("searchable", "1");
+        writer.WriteAttributeString("searchable", FolderView ? "0" : "1");
         writer.WriteAttributeString("childCount", childCount.ToString(CultureInfo.InvariantCulture));
 
         var clientId = GetClientId(folder, stubType, ancestorId);
@@ -803,7 +810,7 @@ public class DidlBuilder
 
             if (context is not null)
             {
-                writer.WriteAttributeString("parentID", GetClientId(context, null));
+                writer.WriteAttributeString("parentID", FolderView && context is UserRootFolder ? "0" : GetClientId(context, null));
             }
             else
             {

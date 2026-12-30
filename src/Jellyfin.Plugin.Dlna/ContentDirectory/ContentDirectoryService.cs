@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Jellyfin.Data;
@@ -130,36 +129,25 @@ public class ContentDirectoryService : BaseService, IContentDirectory
     /// <returns>The <see cref="User"/>.</returns>
     private User? GetUser(DlnaDeviceProfile profile)
     {
-        if (!string.IsNullOrEmpty(profile.UserId))
+        var id = DlnaPlugin.Instance.Configuration.DefaultUserId;
+        if (!string.IsNullOrWhiteSpace(profile.UserId))
         {
-            var user = _userManager.GetUserById(Guid.Parse(profile.UserId));
-
-            if (user is not null)
+            if (!Guid.TryParse(profile.UserId, out var profileId))
             {
-                return user;
+                return null;
             }
+
+            id = profileId;
         }
 
-        var userId = DlnaPlugin.Instance.Configuration.DefaultUserId;
-
-        if (userId is not null && !userId.Equals(default))
+        if (id is null || id.Value == Guid.Empty)
         {
-            var user = _userManager.GetUserById(userId.Value);
-
-            if (user is not null)
-            {
-                return user;
-            }
+            return null;
         }
 
-        foreach (var user in _userManager.GetUsers())
-        {
-            if (user.HasPermission(PermissionKind.IsAdministrator))
-            {
-                return user;
-            }
-        }
-
-        return _userManager.GetUsers().FirstOrDefault();
+        var user = _userManager.GetUserById(id.Value);
+        return user is null || user.HasPermission(PermissionKind.IsDisabled) || user.HasPermission(PermissionKind.IsAdministrator)
+            ? null
+            : user;
     }
 }

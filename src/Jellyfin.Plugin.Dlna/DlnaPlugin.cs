@@ -30,13 +30,13 @@ public class DlnaPlugin : BasePlugin<DlnaPluginConfiguration>, IHasWebPages
     public static DlnaPlugin Instance { get; private set; } = null!;
 
     /// <inheritdoc />
-    public override Guid Id => new("33EBA9CD-7DA1-4720-967F-DD7DAE7B74A1");
+    public override Guid Id => new("72aab0ae-7dbf-444b-8af0-822a0e074e52");
 
     /// <inheritdoc />
-    public override string Name => "DLNA";
+    public override string Name => "DLNA FolderView";
 
     /// <inheritdoc />
-    public override string Description => "Use Jellyfin as a DLNA server.";
+    public override string Description => "FolderView 0.3.0 beta - indexed video folders and filenames (based on DLNA v14).";
 
     /// <inheritdoc />
     public IEnumerable<PluginPageInfo> GetPages()

@@ -60,6 +60,7 @@ public class ControlHandler : BaseControlHandler
     private readonly DidlBuilder _didlBuilder;
 
     private readonly DlnaDeviceProfile _profile;
+    private readonly PhysicalFolderView _folderView;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ControlHandler"/> class.
@@ -102,6 +103,7 @@ public class ControlHandler : BaseControlHandler
         _userViewManager = userViewManager;
         _tvSeriesManager = tvSeriesManager;
         _profile = profile;
+        _folderView = new PhysicalFolderView(libraryManager, user);
 
         _didlBuilder = new DidlBuilder(
             profile,
@@ -114,7 +116,7 @@ public class ControlHandler : BaseControlHandler
             mediaSourceManager,
             Logger,
             mediaEncoder,
-            libraryManager);
+            libraryManager) { FolderView = true };
     }
 
     /// <inheritdoc />
@@ -175,8 +177,7 @@ public class ControlHandler : BaseControlHandler
 
         if (string.Equals(methodName, "Search", StringComparison.OrdinalIgnoreCase))
         {
-            HandleSearch(xmlWriter, methodParams, DeviceId);
-            return;
+            throw new ResourceNotFoundException("FolderView: Search is not supported; use Browse.");
         }
 
         if (string.Equals(methodName, "X_BrowseByLetter", StringComparison.OrdinalIgnoreCase))
@@ -201,9 +202,7 @@ public class ControlHandler : BaseControlHandler
 
         var id = sparams["ObjectID"];
 
-        var serverItem = GetItemFromObjectId(id);
-
-        var item = serverItem.Item;
+        var (item, _) = _folderView.Resolve(id);
 
         var newbookmark = int.Parse(sparams["PosSecond"], CultureInfo.InvariantCulture);
 
@@ -227,7 +226,7 @@ public class ControlHandler : BaseControlHandler
     {
         xmlWriter.WriteElementString(
             "SearchCaps",
-            "res@resolution,res@size,res@duration,dc:title,dc:creator,upnp:actor,upnp:artist,upnp:genre,upnp:album,dc:date,upnp:class,@id,@refID,@protocolInfo,upnp:author,dc:description,pv:avKeywords");
+            string.Empty);
     }
 
     /// <summary>
@@ -238,7 +237,7 @@ public class ControlHandler : BaseControlHandler
     {
         // Only what SortCriteria can actually order by, so a client is never handed a listing in a
         // different order than the one it asked for
-        xmlWriter.WriteElementString("SortCaps", SortCriteria.GetSortCapabilities());
+        xmlWriter.WriteElementString("SortCaps", string.Empty);
     }
 
     /// <summary>
@@ -249,7 +248,7 @@ public class ControlHandler : BaseControlHandler
     {
         xmlWriter.WriteElementString(
             "SortExtensionCaps",
-            "res@duration,res@size,res@bitrate,dc:date,dc:title,dc:size,upnp:album,upnp:artist,upnp:albumArtist,upnp:episodeNumber,upnp:genre,upnp:originalTrackNumber,upnp:rating");
+            string.Empty);
     }
 
     /// <summary>
@@ -299,13 +298,12 @@ public class ControlHandler : BaseControlHandler
     /// <param name="xmlWriter">The <see cref="XmlWriter"/>.</param>
     /// <param name="sparams">The method parameters.</param>
     /// <param name="deviceId">The device Id to use.</param>
-    private void HandleBrowse(XmlWriter xmlWriter, IReadOnlyDictionary<string, string> sparams, string deviceId)
+    /// <param name="nameStartsWith">Optional filename prefix for Samsung letter browsing.</param>
+    private void HandleBrowse(XmlWriter xmlWriter, IReadOnlyDictionary<string, string> sparams, string deviceId, string? nameStartsWith = null)
     {
         var id = sparams["ObjectID"];
         var flag = sparams["BrowseFlag"];
         var filter = new Filter(sparams.GetValueOrDefault("Filter", "*"));
-        var sortCriteria = new SortCriteria(sparams.GetValueOrDefault("SortCriteria", string.Empty));
-
         var provided = 0;
 
         int? requestedCount = MaxPageSize;
@@ -342,8 +340,8 @@ public class ControlHandler : BaseControlHandler
 
             DidlBuilder.WriteXmlRootAttributes(_profile, writer);
 
-            var serverItem = GetItemFromObjectId(id);
-            var item = serverItem.Item;
+            var (item, parent) = _folderView.Resolve(id);
+            var serverItem = new ServerItem(item, null);
 
             if (string.Equals(flag, "BrowseMetadata", StringComparison.Ordinal))
             {
@@ -351,26 +349,28 @@ public class ControlHandler : BaseControlHandler
 
                 if (IsWrittenAsContainer(serverItem))
                 {
-                    var childCount = GetChildCounts([serverItem], null, sortCriteria)[0];
+                    var childCount = _folderView.Children(item).Length;
 
-                    _didlBuilder.WriteFolderElement(writer, item, serverItem.StubType, null, childCount, filter, id, serverItem.AncestorId);
+                    _didlBuilder.WriteFolderElement(writer, item, null, parent, childCount, filter, item is UserRootFolder ? "0" : id);
                 }
                 else
                 {
-                    _didlBuilder.WriteItemElement(writer, item, _user, null, null, deviceId, filter, null, GetPartNumber(item));
+                    _didlBuilder.WriteItemElement(writer, item, _user, parent, null, deviceId, filter, null, GetPartNumber(item));
                 }
 
                 provided++;
             }
             else
             {
-                var childrenResult = GetUserItemsWithParts(item, serverItem.StubType, _user, sortCriteria, start, requestedCount, serverItem.AncestorId);
+                var entries = _folderView.Children(item)
+                    .Where(i => nameStartsWith is null || PhysicalFolderView.DisplayName(i).StartsWith(nameStartsWith, StringComparison.OrdinalIgnoreCase))
+                    .Select(i => new ServerItem(i, null, GetPartNumber(i))).ToArray();
+                var childrenResult = ApplyPaging(entries, start, requestedCount);
                 totalCount = childrenResult.TotalRecordCount;
 
                 provided = childrenResult.Items.Count;
 
-                var childAncestorIds = new Guid?[childrenResult.Items.Count];
-                var childCounts = GetChildCounts(childrenResult.Items, item, sortCriteria, childAncestorIds);
+                var childCounts = childrenResult.Items.Select(i => IsWrittenAsContainer(i) ? _folderView.Children(i.Item).Length : 0).ToArray();
 
                 _didlBuilder.PreloadPeople([.. childrenResult.Items.Select(i => i.Item)]);
 
@@ -382,7 +382,7 @@ public class ControlHandler : BaseControlHandler
 
                     if (IsWrittenAsContainer(i))
                     {
-                        _didlBuilder.WriteFolderElement(writer, childItem, displayStubType, item, childCounts[index], filter, null, childAncestorIds[index]);
+                        _didlBuilder.WriteFolderElement(writer, childItem, displayStubType, item, childCounts[index], filter);
                     }
                     else
                     {
@@ -414,7 +414,12 @@ public class ControlHandler : BaseControlHandler
                      ?? sparams.GetValueOrDefault("Letter")
                      ?? sparams.GetValueOrDefault("StartingCharacter");
 
-        HandleSearch(xmlWriter, sparams, deviceId, string.IsNullOrWhiteSpace(letter) ? null : letter);
+        var browse = new Dictionary<string, string>(sparams, StringComparer.OrdinalIgnoreCase)
+        {
+            ["ObjectID"] = sparams.GetValueOrDefault("ContainerID", sparams.GetValueOrDefault("ObjectID", "0")),
+            ["BrowseFlag"] = "BrowseDirectChildren"
+        };
+        HandleBrowse(xmlWriter, browse, deviceId, string.IsNullOrWhiteSpace(letter) ? null : letter);
     }
 
     /// <summary>

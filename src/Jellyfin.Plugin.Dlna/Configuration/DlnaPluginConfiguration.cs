@@ -38,4 +38,9 @@ public class DlnaPluginConfiguration : BasePluginConfiguration
     /// Gets or sets the default user account that the dlna server uses.
     /// </summary>
     public Guid? DefaultUserId { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether to omit the final video extension from titles.
+    /// </summary>
+    public bool HideFileExtensions { get; set; }
 }

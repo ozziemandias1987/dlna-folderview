@@ -1,72 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>DLNA</title>
-</head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DLNA FolderView</title></head><body>
 <div data-role="page" class="page type-interior pluginConfigurationPage esqConfigurationPage" data-controller="__plugin/dlnajs">
-    <div data-role="content">
-        <div class="content-primary">
-            <form id="dlnaForm" class="esqConfigurationForm">
-                <div class="verticalSection verticalSection-extrabottompadding">
-                    <div class="sectionTitleContainer flex align-items-center">
-                        <h2 class="sectionTitle">DLNA Settings:</h2>
-                        <a is="emby-linkbutton" class="raised button-alt headerHelpButton emby-button" target="_blank" href="https://github.com/jellyfin/jellyfin-plugin-dlna">${Help}</a>
-                    </div>
-                    <div class="verticalSection verticalSection-extrabottompadding">
-                        <div class="checkboxContainer">
-                            <label>
-                                <input type="checkbox" is="emby-checkbox" id="dlnaPlayTo" />
-                                <span>Enable Play To</span>
-                            </label>
-                        </div>
-
-                        <div class="inputContainer">
-                            <input is="emby-input" type="text" id="dlnaDiscoveryInterval" label="Client Discovery Interval:" />
-                            <div class="fieldDescription">
-                                The SSDP client discovery interval time in seconds.
-                                This is the time after which the server will send a SSDP search request.
-                            </div>
-                        </div>
-
-                        <div class="checkboxContainer">
-                            <label>
-                                <input type="checkbox" is="emby-checkbox" id="dlnaBlastAlive" />
-                                <span>Blast Alive Messages</span>
-                            </label>
-                        </div>
-
-                        <div class="inputContainer">
-                            <input is="emby-input" type="text" id="dlnaAliveInterval" label="Alive Message Interval:" />
-                            <div class="fieldDescription">
-                                The frequency at which SSDP alive notifications are transmitted in seconds.
-                            </div>
-                        </div>
-
-                        <div class="checkboxContainer">
-                            <label>
-                                <input type="checkbox" is="emby-checkbox" id="dlnaMatchedHost" />
-                                <span>Send only to matched host</span>
-                            </label>
-                        </div>
-
-                        <div class="selectContainer">
-                            <select is="emby-select" id="dlnaSelectUser" label="Default User:"></select>
-                        </div>
-                    </div>
-                    <div>
-                        <button is="emby-button" type="submit" data-theme="b" class="raised button-submit block">
-                            <span>${Save}</span>
-                        </button>
-                        <button is="emby-button" type="button" class="raised button-cancel block btnCancel" onclick="history.back();">
-                            <span>${ButtonCancel}</span>
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-</body>
-</html>
+<div data-role="content"><div class="content-primary">
+<form id="dlnaForm" style="max-width:760px;margin:1.5em auto;padding:0 12px 32px">
+<header style="background:linear-gradient(115deg,#10192e,#103656);border-radius:16px;padding:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:white">
+<svg width="62" height="60" viewBox="0 0 102 100" aria-hidden="true"><path fill="#3882de" d="M0 23Q0 14 9 14H39L50 25H93Q102 25 102 34V75H0Z"/><rect y="34" width="102" height="58" rx="9" fill="#60eadf"/><path fill="#102442" d="M42 46L69 63L42 80Z"/></svg>
+<div style="flex:1"><small style="letter-spacing:2px;color:#60eadf">DLNA · 0.3.0 BETA</small><div style="font-size:1.8em;font-weight:700">Folder<span style="color:#60eadf">View</span></div></div>
+<select id="fvLang" aria-label="Language / Język" style="background:#12223c;color:white;border:1px solid #637790;padding:9px;border-radius:8px"><option value="pl">Polski</option><option value="en">English</option></select></header>
+<fieldset disabled style="border:0;min-width:0;margin:0;padding:0">
+<h2 data-fv="view"></h2>
+<label><input type="checkbox" id="HideFileExtensions"> <span data-fv="hide"></span></label>
+<p style="padding:14px;background:#789abc20;border-radius:9px;overflow-wrap:anywhere"><small data-fv="preview"></small> &nbsp; <code id="fvExample"></code></p>
+<p data-fv="note" style="opacity:.8"></p>
+<h2 data-fv="access"></h2>
+<label><span data-fv="user"></span> &nbsp;<select id="DefaultUserId" style="padding:8px;max-width:100%;border-radius:6px"></select></label>
+<p data-fv="warning" style="opacity:.8;line-height:1.45"></p>
+<details style="border-block:1px solid #8899aa55;padding:18px 0;margin:22px 0">
+<summary style="cursor:pointer;font-size:1.1em;font-weight:bold" data-fv="net"></summary>
+<p><label><input id="EnablePlayTo" type="checkbox"> <span data-fv="play"></span></label></p>
+<p><label><span data-fv="discover"></span> <input id="ClientDiscoveryIntervalSeconds" type="number" min="1" max="2147483" required style="width:6em;padding:6px"></label></p>
+<p><label><input type="checkbox" id="BlastAliveMessages"> <span data-fv="blast"></span></label></p>
+<p><label><span data-fv="interval"></span> <input id="AliveMessageIntervalSeconds" type="number" min="1" max="2147483" required style="width:6em;padding:6px"></label></p>
+<label><input type="checkbox" id="SendOnlyMatchedHost"> <span data-fv="match"></span></label></details>
+<button type="submit" data-fv="save" style="border:0;border-radius:8px;padding:12px 25px;font:inherit;font-weight:bold;background:#60eadf;color:#102442;cursor:pointer"></button>
+<button type="button" id="fvCancel" data-fv="cancel" style="padding:12px 18px;font:inherit;color:inherit;background:transparent;border:0;cursor:pointer"></button>
+</fieldset><p role="status" id="fvStatus" aria-live="polite"></p></form></div></div></div></body></html>

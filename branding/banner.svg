@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<defs><linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#10192e"/><stop offset="1" stop-color="#103656"/></linearGradient><linearGradient id="a" x2="1" y2="1"><stop stop-color="#61ffe3"/><stop offset="1" stop-color="#24b8ff"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0h1200v360H0z"/>
+<g fill="none" stroke="#6af5ff" stroke-width="2" opacity=".14"><circle cx="1140" cy="370" r="205"/><circle cx="1140" cy="370" r="267"/><circle cx="1140" cy="370" r="330"/></g>
+<g transform="translate(129 75) scale(2.2)"><path fill="#3882de" d="M0 23Q0 14 9 14H39L50 25H93Q102 25 102 34V75H0Z"/><rect x="0" y="34" width="102" height="58" rx="9" fill="url(#a)"/><path fill="#102442" d="M42 46L69 63L42 80Z"/></g>
+<g font-family="DejaVu Sans" font-weight="bold"><text x="400" y="145" font-size="35" letter-spacing="10" fill="#60eadf">DLNA</text><text x="394" y="246" font-size="100" letter-spacing="-5" fill="#fff">Folder<tspan fill="#60eadf">View</tspan></text></g></svg>

@@ -1,13 +1,12 @@
-name: "DLNA"
-guid: "33EBA9CD-7DA1-4720-967F-DD7DAE7B74A1"
-imageUrl: "https://repo.jellyfin.org/releases/plugin/images/jellyfin-plugin-dlna.png"
-version: 14
-targetAbi: "12.1.0.0"
+name: "DLNA FolderView"
+guid: "72aab0ae-7dbf-444b-8af0-822a0e074e52"
+version: 0.3.0.0
+targetAbi: "12.4.0.0"
 framework: "net10.0"
-owner: "jellyfin"
-overview: "DLNA Service"
+owner: "FolderView contributors"
+overview: "Indexed video folders over DLNA"
 description: >
-  Adds DLNA capability to Jellyfin
+  Independent video folder browser based on Jellyfin DLNA v14.
 
 category: "General"
 artifacts:
@@ -16,4 +15,4 @@ artifacts:
   - "Jellyfin.Plugin.Dlna.Playback.dll"
   - "Rssdp.dll"
 changelog: |-
-  - Fix track changes that renderers ignore or overrun (#245) @Shadowghost, @crobibero
+  English and Polish settings, title preview and save validation.

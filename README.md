@@ -1,31 +1,50 @@
 ![DLNA FolderView](branding/banner.png)
 
-# DLNA FolderView · 0.3.0 beta.1
+[Polski](README.pl.md) · [Install and roll back](#manual-installation) · [Build and test](docs/development.md)
 
-An independent fork of Jellyfin DLNA v14 for Jellyfin Server 12.4.0. Browse indexed videos by physical folder and filename on a DLNA television. Keep the existing playback pipeline, thumbnails and device profiles. This is a manual-install test build. Install only one DLNA implementation per server. See [Polish lab guide](LAB-PL.md), [credits](NOTICE.md) and [GPLv3](LICENSE).
+# DLNA FolderView
 
-## View contract
+Browse videos on your TV using the folders and filenames you already maintain on your NAS or local drive. Open the Jellyfin source in the TV's DLNA browser. No Jellyfin app is required.
 
-The root shows accessible library names. Use one physical path per library for a predictable tree. Multiple locations in a single library merge at that level. Below it, FolderView uses Jellyfin's indexed children and checks direct physical parent paths. Folder names and video titles come from paths. Files keep extensions by default. Hidden entries, NAS housekeeping directories, virtual categories and placeholders are filtered. Both ordinary Video objects and Movie/Episode objects are supported. Browse order is folders first, then full basename (ordinal case insensitive, ordinal tie break, then ID), before pagination. Clients may override ordering. Use zero-padded prefixes for numeric order.
+**0.3.0 beta.1** · Jellyfin Server 12.4.0 · Linux · Manual installation
 
-No disk scanner, arbitrary shares, standalone music/photo browsing or DLNA Search. Unindexed files, collapsed folders, grouped versions and virtual seasons cannot reliably reproduce disk layout. Jellyfin Web is unaffected. Paths use native .NET semantics. Linux is the initial target.
+## What appears on the TV
 
-## Implementation and build
+Suppose your Movies library points to a single folder. Open **Movies** to see a list like this one.
 
-PhysicalFolderView handles the tree and checks reachable ancestors for explicit object IDs. FolderViewRules handles names, paths and order. ControlHandler serves Browse; DidlBuilder writes titles and resources. Device matching, playback and server transcoding remain upstream mechanisms. The plugin cannot force QSV or Direct Play. The server and client negotiate playback.
+| Entry | What opens |
+| --- | --- |
+| 📁 Family | Your home videos |
+| 📁 Trilogy | Files in your chosen order, such as `001.Arrival.mkv`, `002.Return.mkv` |
+| 🎬 Coast.2025.mp4 | The video |
+| 🎬 Night.Train.2024.mkv | The video |
 
-Build in an isolated Linux checkout with .NET 10 SDK, NuGet access, Bash, Python 3 and coreutils. Run `bash build-folderview.sh` for locked plugin restore, Release build, rule tests and manual ZIP under artifacts/. Run `node --input-type=module --check < src/Jellyfin.Plugin.Dlna/Configuration/config.js` for JS syntax. CI builds artifacts without publishing. The main branch preserves upstream history through v14.
+Folders come first, even when a video comes earlier alphabetically. No extra menus for genres or collections. Use prefixes like `001`, `002`, `010` for custom sequences. The icons above are illustrative. Your TV controls the final display and may re-sort entries.
 
-## Compatibility
+- **Hierarchy** — The first level lists accessible Jellyfin libraries. Use one location per library to avoid merging roots. FolderView follows indexed folders, movies, episodes and ordinary videos. It cannot recover missing files or folders collapsed by the scanner.
+- **Titles** — Filenames keep their extensions by default. You can hide the last extension in the DLNA title. Some TVs still show it.
+- **Playback** — Jellyfin handles thumbnails, device profiles, Direct Play and transcoding. Quick Sync depends on your server settings and the playback request. FolderView leaves Jellyfin Web unchanged.
 
-Plugin GUID 72aab0ae-7dbf-444b-8af0-822a0e074e52. Assembly version 0.3.0.1. Upstream DLL filenames, config paths, page names, HTTP routes and SSDP services are shared. Do not co-install. See RELEASE-PL.md for the two planned release channels. Only use on a trusted LAN. Treat DLNA as unauthenticated access to the selected account's media.
+This beta supports video browsing. Standalone music and photo libraries and DLNA Search are outside its scope.
 
-## 0.3.0 beta.1
+## Manual installation
 
-The settings panel uses English or Polish based on the document language with a local browser override. The example is a simulated DLNA title. Some TVs display the file extension anyway. No playback, device profile or hierarchy changes since 0.2.0. The plugin GUID and XML filename remain unchanged. Back up the entire previous plugin and configuration before switching.
+> **Use a trusted LAN.** DLNA clients can browse without signing in. Create an enabled, non-admin user with access only to the libraries you want to share.
 
-To run UI tests install Python Playwright, install its Chromium headless shell or set CHROMIUM_PATH to an installed Chromium binary, then run `python3 tests/ui.py`. Tests use a mock Jellyfin API. For integration testing use the Polish guide. The banner is included as artwork. Display in Jellyfin's catalog requires a hosted repository entry.
+1. [Build the ZIP](docs/development.md) or download the **folderview-manual** artifact from a successful **Build and verify** run for this version. Open the artifact to find the plugin ZIP.
+2. Stop Jellyfin. Back up the entire existing DLNA plugin, `plugins/configurations/Jellyfin.Plugin.Dlna.xml` and `plugins/configurations/dlna/` if present.
+3. Move every old plugin folder containing `Jellyfin.Plugin.Dlna.dll` **outside** the plugins tree. Leave the live configuration in place. The original plugin and this fork share routes and assembly names. Run only one.
+4. Extract the plugin ZIP into `plugins/DLNA FolderView_0.3.0.1/`. The four DLLs and `meta.json` belong directly inside. Match the ownership of the other plugins. Run `sha256sum -c SHA256SUMS` there before startup. Stop if verification fails.
+5. Start Jellyfin. Open **DLNA FolderView → Settings**, choose the account under **Default User** and save. Reopen the source on the TV. Check folders, sound and playback.
 
-## Release checklist
+**Empty list?** Check the library scan and user permissions. A device profile's UserId overrides the default account. Missing, disabled or admin accounts produce an empty listing.
 
-Keep the repository private until licensing, attribution, screenshots and release assets have been reviewed. Verify the source tag, locked build, hashes, unrestricted and restricted test accounts, a clean installation, upgrade and rollback. For an update channel, host the plugin ZIP alongside its complete matching source and notices, and publish the banner over HTTPS. Check the manifest against a test installation before sharing the URL. Do not copy deployment-specific profiles, logs, database files or API credentials into the repository.
+**Rollback** — Stop Jellyfin, move FolderView outside the plugins tree, restore the previous plugin and configuration from backup, then restart Jellyfin. Verify the previous version in the log.
+
+## Compatibility and support
+
+The earlier 0.2.0 build played movies and episodes on a Samsung UE65RU7102K with a custom profile. That profile is specific to the test setup. The 0.3.0 beta.1 settings page adds English and Polish controls and a title preview. The preview simulates a title, so check the result on your device.
+
+When reporting a problem, include the TV model, server and plugin versions, a fictional folder example and the actual result. Remove personal data and credentials.
+
+Independent fork of [Jellyfin DLNA v14](https://github.com/jellyfin/jellyfin-plugin-dlna/tree/v14). [GPLv3](LICENSE) · [Attribution](NOTICE.md) · [Rssdp terms](src/Rssdp/LICENSE)

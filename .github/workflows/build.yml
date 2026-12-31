@@ -16,6 +16,8 @@ jobs:
       - run: bash build-folderview.sh
       - run: cd dist && sha256sum -c SHA256SUMS
       - run: node --input-type=module --check < src/Jellyfin.Plugin.Dlna/Configuration/config.js
+      - name: Include source for the exact checkout
+        run: git archive --prefix=FolderView/ -o "artifacts/source-${GITHUB_SHA}.zip" HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: folderview-manual

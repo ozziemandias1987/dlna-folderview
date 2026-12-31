@@ -49,4 +49,4 @@ W wersji 0.2.0 sprawdziliśmy odtwarzanie filmów i odcinków na Samsungu UE65RU
 
 W zgłoszeniu podaj model TV, wersje serwera i wtyczki, fikcyjny przykład katalogów oraz zaobserwowany wynik. Usuń dane osobowe i dane dostępowe.
 
-Niezależna modyfikacja [Jellyfin DLNA v14](https://github.com/jellyfin/jellyfin-plugin-dlna/tree/v14). [GPLv3](LICENSE) · [Autorzy](NOTICE.md) · [Licencja Rssdp](src/Rssdp/LICENSE)
+Niezależna modyfikacja [Jellyfin DLNA v14](https://github.com/jellyfin/jellyfin-plugin-dlna/tree/v14). [GPLv3](LICENSE) · [Autorzy](NOTICE.md) · [Informacje o Rssdp](src/Rssdp/LICENSE)

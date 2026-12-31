@@ -49,4 +49,4 @@ The earlier 0.2.0 build played movies and episodes on a Samsung UE65RU7102K with
 
 When reporting a problem, include the TV model, server and plugin versions, a fictional folder example and the actual result. Remove personal data and credentials.
 
-Independent fork of [Jellyfin DLNA v14](https://github.com/jellyfin/jellyfin-plugin-dlna/tree/v14). [GPLv3](LICENSE) · [Attribution](NOTICE.md) · [Rssdp terms](src/Rssdp/LICENSE)
+Independent fork of [Jellyfin DLNA v14](https://github.com/jellyfin/jellyfin-plugin-dlna/tree/v14). [GPLv3](LICENSE) · [Attribution](NOTICE.md) · [Rssdp notices](src/Rssdp/LICENSE)

@@ -36,7 +36,7 @@ public class DlnaPlugin : BasePlugin<DlnaPluginConfiguration>, IHasWebPages
     public override string Name => "DLNA FolderView";
 
     /// <inheritdoc />
-    public override string Description => "FolderView 0.3.0 beta.1 - indexed video folders and filenames (based on DLNA v14).";
+    public override string Description => "FolderView 0.3.0 beta.2 - indexed video folders and filenames (based on DLNA v14).";
 
     /// <inheritdoc />
     public IEnumerable<PluginPageInfo> GetPages()

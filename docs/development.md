@@ -16,9 +16,9 @@ Build in an isolated Linux checkout with .NET 10 SDK, NuGet access, Bash, Python
 
 ## Compatibility
 
-Plugin GUID 72aab0ae-7dbf-444b-8af0-822a0e074e52. Assembly version 0.3.0.1. Upstream DLL filenames, config paths, page names, HTTP routes and SSDP services are shared. Do not co-install. See RELEASE-PL.md for the two planned release channels. Only use on a trusted LAN. Treat DLNA as unauthenticated access to the selected account's media.
+Plugin GUID 72aab0ae-7dbf-444b-8af0-822a0e074e52. Assembly version 0.3.0.2. Upstream DLL filenames, config paths, page names, HTTP routes and SSDP services are shared. Do not co-install. See RELEASE-PL.md for the two planned release channels. Only use on a trusted LAN. Treat DLNA as unauthenticated access to the selected account's media.
 
-## 0.3.0 beta.1
+## 0.3.0 beta.2
 
 The settings panel uses English or Polish based on the document language with a local browser override. The example is a simulated DLNA title. Some TVs display the file extension anyway. No playback, device profile or hierarchy changes since 0.2.0. The plugin GUID and XML filename remain unchanged. Back up the entire previous plugin and configuration before switching.
 

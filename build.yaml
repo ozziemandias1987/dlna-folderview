@@ -1,6 +1,6 @@
 name: "DLNA FolderView"
 guid: "72aab0ae-7dbf-444b-8af0-822a0e074e52"
-version: 0.3.0.1
+version: 0.3.0.2
 targetAbi: "12.4.0.0"
 framework: "net10.0"
 owner: "ozziemandias1987"
@@ -15,4 +15,4 @@ artifacts:
   - "Jellyfin.Plugin.Dlna.Playback.dll"
   - "Rssdp.dll"
 changelog: |-
-  English and Polish settings, title preview and save validation.
+  Fix manual installation artwork and improve settings controls.

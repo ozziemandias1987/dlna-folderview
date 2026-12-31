@@ -2,7 +2,12 @@
 
 [Device reports](docs/devices.md) · [Upstream credits](NOTICE.md)
 
-## Unreleased · 0.3.0 beta.1 (0.3.0.1)
+## Unreleased · 0.3.0 beta.2 (0.3.0.2)
+
+- Include a dedicated 16:9 card and its imagePath in manual packages. Validate both during packaging.
+- Match account and discovery controls to the settings header.
+
+## 0.3.0 beta.1 (0.3.0.1) · Local test build
 
 - Added English and Polish settings, a simulated title preview and save validation.
 - Prepared separate beta and stable catalog workflows.

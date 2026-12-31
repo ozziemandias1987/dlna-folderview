@@ -14,6 +14,7 @@ files=['Jellyfin.Plugin.Dlna.dll','Jellyfin.Plugin.Dlna.Model.dll','Jellyfin.Plu
 for src in ('DlnaPlugin.cs','Configuration/config.js'):
     if meta['guid'] not in (base/'src/Jellyfin.Plugin.Dlna'/src).read_text():
         raise ValueError('Plugin identity mismatch')
+meta.setdefault('imagePath', 'folderview.png')
 (dst/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
 files+=['meta.json']
 (dst/'SHA256SUMS').write_text(''.join(hashlib.sha256((dst/n).read_bytes()).hexdigest()+'  '+n+'\n' for n in files))
@@ -25,4 +26,16 @@ with zipfile.ZipFile(out/asset,'w',zipfile.ZIP_DEFLATED) as z:
     z.write(base/'LICENSE','LICENSE')
     z.write(base/'src/Rssdp/LICENSE','LICENSE-Rssdp.txt')
     z.write(base/'NOTICE.md','NOTICE.md')
-    z.write(base/'branding/banner.png','folderview.png')
+    z.write(base/'branding/catalog.png','folderview.png')
+
+# Check the archived card, including the path used by manual installations.
+with zipfile.ZipFile(out/asset) as z:
+    card = json.loads(z.read('meta.json')).get('imagePath')
+    if card != 'folderview.png' or z.namelist().count(card) != 1:
+        raise ValueError('Missing or ambiguous plugin image')
+    png = z.read(card)
+    if png != (base/'branding/catalog.png').read_bytes() or png[:8] != b'\x89PNG\r\n\x1a\n':
+        raise ValueError('Unexpected plugin image')
+    if (int.from_bytes(png[16:20], 'big'), int.from_bytes(png[20:24], 'big')) != (960, 540):
+        raise ValueError('Expected a 960x540 plugin image')
+    print('PASS: plugin image and imagePath')

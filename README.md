@@ -8,7 +8,7 @@
 
 Browse videos on your TV using the folders and filenames you already maintain on your NAS or local drive. Open the Jellyfin source in the TV's DLNA browser. No Jellyfin app is required.
 
-**0.3.0 beta.1** · Jellyfin Server 12.4.0 · Linux · Manual installation
+**0.3.0 beta.2** · Jellyfin Server 12.4.0 · Linux · Manual installation
 
 ## What appears on the TV
 
@@ -36,7 +36,7 @@ This beta supports video browsing. Standalone music and photo libraries and DLNA
 1. [Build the ZIP](docs/development.md) or download the **folderview-manual** artifact from a successful **Build and verify** run for this version. Open the artifact to find the plugin ZIP.
 2. Stop Jellyfin. Back up the entire existing DLNA plugin, `plugins/configurations/Jellyfin.Plugin.Dlna.xml` and `plugins/configurations/dlna/` if present.
 3. Move every old plugin folder containing `Jellyfin.Plugin.Dlna.dll` **outside** the plugins tree. Leave the live configuration in place. The original plugin and this fork share routes and assembly names. Run only one.
-4. Extract the plugin ZIP into `plugins/DLNA FolderView_0.3.0.1/`. The four DLLs and `meta.json` belong directly inside. Match the ownership of the other plugins. Run `sha256sum -c SHA256SUMS` there before startup. Stop if verification fails.
+4. Extract the plugin ZIP into `plugins/DLNA FolderView_0.3.0.2/`. The four DLLs and `meta.json` belong directly inside. Match the ownership of the other plugins. Run `sha256sum -c SHA256SUMS` there before startup. Stop if verification fails.
 5. Start Jellyfin. Open **DLNA FolderView → Settings**, choose the account under **Default User** and save. Reopen the source on the TV. Check folders, sound and playback.
 
 **Empty list?** Check the library scan and user permissions. A device profile's UserId overrides the default account. Missing, disabled or admin accounts produce an empty listing.
@@ -45,7 +45,7 @@ This beta supports video browsing. Standalone music and photo libraries and DLNA
 
 ## Compatibility and support
 
-The earlier 0.2.0 build played movies and episodes on a Samsung UE65RU7102K with a custom profile. That profile is specific to the test setup. The 0.3.0 beta.1 settings page adds English and Polish controls and a title preview. The preview simulates a title, so check the result on your device.
+The earlier 0.2.0 build played movies and episodes on a Samsung UE65RU7102K with a custom profile. That profile is specific to the test setup. The 0.3.0 beta.2 settings page adds English and Polish controls and a title preview. The preview simulates a title, so check the result on your device.
 
 When reporting a problem, include the TV model, server and plugin versions, a fictional folder example and the actual result. Remove personal data and credentials.
 

@@ -43,4 +43,14 @@ public class DlnaPluginConfiguration : BasePluginConfiguration
     /// Gets or sets a value indicating whether to omit the final video extension from titles.
     /// </summary>
     public bool HideFileExtensions { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether indexed audio tracks are listed.
+    /// </summary>
+    public bool ShowAudio { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether indexed photos are listed.
+    /// </summary>
+    public bool ShowPhotos { get; set; }
 }

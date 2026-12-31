@@ -16,6 +16,15 @@ jobs:
       - run: bash build-folderview.sh
       - run: cd dist && sha256sum -c SHA256SUMS
       - run: node --input-type=module --check < src/Jellyfin.Plugin.Dlna/Configuration/config.js
+      - name: Test settings in Polish and English
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/fv-ui"
+          source "$RUNNER_TEMP/fv-ui/bin/activate"
+          python -m pip install playwright==1.62.0
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          test -x "$CHROMIUM_PATH"
+          python tests/ui.py
       - name: Include source for the exact checkout
         run: git archive --prefix=FolderView/ -o "artifacts/source-${GITHUB_SHA}.zip" HEAD
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

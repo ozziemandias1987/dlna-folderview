@@ -16,9 +16,9 @@ Build in an isolated Linux checkout with .NET 10 SDK, NuGet access, Bash, Python
 
 ## Compatibility
 
-Plugin GUID 72aab0ae-7dbf-444b-8af0-822a0e074e52. Assembly version 0.3.0.2. Upstream DLL filenames, config paths, page names, HTTP routes and SSDP services are shared. Do not co-install. See RELEASE-PL.md for the two planned release channels. Only use on a trusted LAN. Treat DLNA as unauthenticated access to the selected account's media.
+Plugin GUID 72aab0ae-7dbf-444b-8af0-822a0e074e52. Assembly version 0.4.0.1. Upstream DLL filenames, config paths, page names, HTTP routes and SSDP services are shared. Do not co-install. See RELEASE-PL.md for the two planned release channels. Only use on a trusted LAN. Treat DLNA as unauthenticated access to the selected account's media.
 
-## 0.3.0 beta.2
+## 0.4.0 beta.1
 
 The settings panel uses English or Polish based on the document language with a local browser override. The example is a simulated DLNA title. Some TVs display the file extension anyway. No playback, device profile or hierarchy changes since 0.2.0. The plugin GUID and XML filename remain unchanged. Back up the entire previous plugin and configuration before switching.
 
@@ -27,3 +27,10 @@ To run UI tests install Python Playwright, install its Chromium headless shell o
 ## Release checklist
 
 Keep the repository private until licensing, attribution, screenshots and release assets have been reviewed. Verify the source tag, locked build, hashes, unrestricted and restricted test accounts, a clean installation, upgrade and rollback. For an update channel, host the plugin ZIP alongside its complete matching source and notices, and publish the banner over HTTPS. Check the manifest against a test installation before sharing the URL. Do not copy deployment-specific profiles, logs, database files or API credentials into the repository.
+
+
+## Media regression tests
+
+Run `dotnet run --project tests/FolderView.Browse -c Release` on Linux. The test links the production view and configuration against an in-memory library. It checks browsing and direct ID resolution. The doubles do not emulate Jellyfin scanning, permissions outside this view, DIDL resources or hardware playback.
+
+The build workflow runs `tests/ui.py` with Playwright and Chrome against a mock API. Before deployment, verify real DLNA Browse results and playback separately. Disabling photos leaves videos in mixed albums visible.

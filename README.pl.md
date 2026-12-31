@@ -45,7 +45,7 @@ Eksperymentalna obsługa muzyki i zdjęć jest domyślnie wyłączona. Przed wł
 
 ## Zgodność i zgłoszenia
 
-W wersji 0.2.0 sprawdziliśmy odtwarzanie filmów i odcinków na Samsungu UE65RU7102K z indywidualnym profilem spoza paczki. Wersja 0.4.0 beta.1 dodaje eksperymentalną obsługę muzyki i zdjęć. Wynik sprawdź na swoim urządzeniu.
+W teście FolderView 0.4.0 beta.1 wbudowana przeglądarka DLNA Samsunga UE65RU7102KXXH odtwarzała wideo, MP3 i FLAC oraz wyświetlała JPEG i PNG. Użyliśmy własnego profilu spoza paczki. Profil domyślny pozostaje niesprawdzony. Zobacz [raport z testów](docs/devices.md).
 
 W zgłoszeniu podaj model TV, wersje serwera i wtyczki, fikcyjny przykład katalogów oraz zaobserwowany wynik. Usuń dane osobowe i dane dostępowe.
 

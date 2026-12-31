@@ -45,7 +45,7 @@ Experimental audio and photos are off by default. Enable each separately after r
 
 ## Compatibility and support
 
-The earlier 0.2.0 build played movies and episodes on a Samsung UE65RU7102K with a custom profile. That profile is specific to the test setup. The 0.4.0 beta.1 settings page adds experimental audio and photo controls. The preview simulates a title, so check the result on your device.
+A Samsung UE65RU7102KXXH running its built-in DLNA browser played video, MP3 and FLAC and displayed JPEG and PNG with FolderView 0.4.0 beta.1. The test used a custom device profile outside the package. The default profile remains untested. See the [device report](docs/devices.md).
 
 When reporting a problem, include the TV model, server and plugin versions, a fictional folder example and the actual result. Remove personal data and credentials.
 

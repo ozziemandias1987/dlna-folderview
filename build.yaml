@@ -15,4 +15,4 @@ artifacts:
   - "Jellyfin.Plugin.Dlna.Playback.dll"
   - "Rssdp.dll"
 changelog: |-
-  Add experimental, opt-in audio and photo browsing.
+  Browse indexed audio tracks and photos in their original folders. Both options are off by default. Turning off photos leaves videos visible in mixed albums. Use DLNA account permissions to restrict whole libraries.

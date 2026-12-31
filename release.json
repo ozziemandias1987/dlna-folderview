@@ -5,5 +5,5 @@
   "owner": "ozziemandias1987",
   "guid": "72aab0ae-7dbf-444b-8af0-822a0e074e52",
   "name": "DLNA FolderView",
-  "changelog": "Add experimental, opt-in audio and photo browsing."
+  "changelog": "Browse indexed audio tracks and photos in their original folders. Both options are off by default. Turning off photos leaves videos visible in mixed albums. Use DLNA account permissions to restrict whole libraries."
 }

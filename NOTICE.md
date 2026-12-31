@@ -6,6 +6,6 @@ Modified by FolderView contributors on 2026-12-30. Changes include ContentDirect
 
 ## Source and attribution
 
-This modified plugin is distributed under the GNU General Public License version 3. See LICENSE. The original RSSDP notice does not relicense later contributions. The DLNA device images, profiles and translations derive from the upstream plugin. Jellyfin is referenced for compatibility. FolderView is independent of the Jellyfin project.
+This modified plugin is distributed under the GNU General Public License version 3. See LICENSE. The original RSSDP notice does not relicense later contributions. The device profiles and translations derive from the upstream plugin. FolderView contributors replaced the device and person icons on 2026-12-31. Their SVG sources are in branding under the same GPLv3 terms. Jellyfin is referenced for compatibility. FolderView is independent of the Jellyfin project.
 
 Obtain the matching source ZIP alongside the plugin ZIP from the same build artifact or release. From the extracted source directory, run `bash build-folderview.sh` with the prerequisites in docs/development.md. The server and NuGet dependencies are not included as separate binaries in the plugin ZIP.

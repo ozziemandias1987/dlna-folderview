@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release:
-    if: github.repository == 'ozziemandias1987/jellyfin-plugin-dlna-folderview'
+    if: github.repository == 'ozziemandias1987/dlna-folderview'
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -1,6 +1,6 @@
 # DLNA FolderView · ozziemandias1987
 
-Repozytorium docelowe to ozziemandias1987/jellyfin-plugin-dlna-folderview. Własny GUID jest wspólny dla obu kanałów. Użytkownik dodaje tylko jeden kanał. W tej wersji meta.json ma autoUpdate=false. Publikacja katalogu i automatyczna instalacja aktualizacji na serwerze to osobne mechanizmy.
+Repozytorium docelowe to ozziemandias1987/dlna-folderview. Własny GUID jest wspólny dla obu kanałów. Użytkownik dodaje tylko jeden kanał. W tej wersji meta.json ma autoUpdate=false. Publikacja katalogu i automatyczna instalacja aktualizacji na serwerze to osobne mechanizmy.
 
 ## Przygotowanie
 
@@ -32,7 +32,7 @@ Workflow kompiluje, uruchamia testy reguł i walidację JS, wystawia GitHub Rele
 
 ## Planowane adresy po publikacji publicznej
 
-- Beta — https://raw.githubusercontent.com/ozziemandias1987/jellyfin-plugin-dlna-folderview/catalog-beta/manifest.json
-- Stable — https://raw.githubusercontent.com/ozziemandias1987/jellyfin-plugin-dlna-folderview/catalog-stable/manifest.json
+- Beta — https://raw.githubusercontent.com/ozziemandias1987/dlna-folderview/catalog-beta/manifest.json
+- Stable — https://raw.githubusercontent.com/ozziemandias1987/dlna-folderview/catalog-stable/manifest.json
 
 Każdy kanał zawiera ostatnią wersję z tego kanału. Adres powstaje po pierwszym udanym wydaniu danego rodzaju. Przed udostępnieniem sprawdź anonimowe pobieranie JSON, banera i ZIP oraz instalację z katalogu na czystym serwerze. Zmiana kanału nie wykonuje downgrade. Przejście na starszą wersję wymaga ręcznego rollbacku.

@@ -5,7 +5,7 @@ import hashlib, json, re, sys, zipfile
 info=json.loads(Path(__file__).with_name('release.json').read_text())
 tag=info['tag']
 asset='DLNA-FolderView-'+tag[1:]+'.zip'
-repo='ozziemandias1987/jellyfin-plugin-dlna-folderview'
+repo='ozziemandias1987/dlna-folderview'
 channel='beta' if '-beta.' in tag else 'stable'
 
 def check(ref):

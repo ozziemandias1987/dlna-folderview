@@ -4,9 +4,9 @@ Repozytorium docelowe to ozziemandias1987/dlna-folderview. Własny GUID jest wsp
 
 ## Przygotowanie
 
-1. Sklonuj dołączony Git bundle zgodnie z instrukcją START-PL.md. Pakiet zawiera historię do v14 i zmiany forka. Nie wysyłaj poleceniem push --mirror ani push --tags.
-2. Przed pierwszą publikacją sprawdź licencję, treść, nazwę właściciela, wymagania Jellyfina i profil odbiornika. Na początek użyj prywatnego repozytorium bez plików startowych. Zwykłe repo zachowuje historię Git. Aby mieć powiązanie „forked from” w GitHub, potrzebny jest fork w serwisie i osobna gałąź startująca od dostarczonego main. Nie nadpisuj istniejącego main.
-3. Po świadomej decyzji o wysłaniu kodu do pustego repo dodaj remote origin i wyślij tylko main. Sprawdź wynik Build and verify. Skonfiguruj ochronę tagów v* i gałęzi main. Workflow wydania wymaga uprawnień contents: write oraz możliwości tworzenia gałęzi catalog-beta i catalog-stable. Przy repo prywatnym katalog i paczki nie będą publicznie dostępne dla klientów Jellyfin.
+1. W repozytorium `ozziemandias1987/dlna-folderview` przejdź na `main`, wykonaj `git fetch origin` i `git pull --ff-only origin main`. Sprawdź czystość drzewa, zgodność HEAD z origin/main oraz wynik Build and verify dla tego commita.
+2. Przejrzyj licencje, autorstwo, historię Git i zawartość plików przeznaczonych do publikacji. Nie wypychaj wszystkich tagów. Lokalny tag v14 pochodzi z projektu źródłowego.
+3. Workflow wydania wymaga uprawnienia `contents: write` i możliwości tworzenia lub aktualizowania gałęzi catalog-beta i catalog-stable. Przy prywatnym repozytorium anonimowy dostęp do paczek i katalogu pozostaje niedostępny.
 4. Sprawdź ręcznie instalację według LAB-PL.md. Wersja beta.1 ma numer 0.4.0.1. Test obejmuje również przejście z 0.3.0.1, pojedynczy publisher, profil urządzenia, ustawienia, ograniczone konto i rollback.
 
 ## Wydanie

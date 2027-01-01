@@ -44,11 +44,11 @@ W osobnych testach SOAP i HTTP użyto pięciu plików syntetycznych. Poniższe l
 
 - **SOAP** — BrowseDirectChildren and BrowseMetadata passed in all four modes. The settings survived a Jellyfin restart. Removing and restoring photo library access changed the root listing from six libraries to five and back to six.
 - **HTTP** — All 16 resources were retrieved. MP3, FLAC and MP4 matched the source files byte for byte. All 12 photo variants matched the advertised formats and dimensions. Their bytes differed from the originals despite `CI=0`. FLAC was advertised as `audio/x-flac` and served as `audio/flac`.
-- **Limits** — The library visibility test covered the root listing only. Disabling photos leaves videos in the same album visible. Use account permissions to restrict the entire library.
+- **Limits** — After revocation, all seven SOAP requests using previously visible IDs were denied (metadata for the library, album and three items, plus both container listings). Music remained accessible. Restoring access restored the same IDs. Previously issued HTTP URLs were not tested. Disabling photos leaves videos in the same album visible. Use account permissions to restrict the entire library.
 
 - **SOAP** — BrowseDirectChildren i BrowseMetadata przeszły we wszystkich czterech wariantach. Ustawienia przetrwały restart Jellyfina. Po odebraniu dostępu do biblioteki zdjęć liczba widocznych bibliotek spadła z sześciu do pięciu. Po przywróceniu dostępu znów było ich sześć.
 - **HTTP** — Pobrano wszystkie 16 zasobów. Pliki MP3, FLAC i MP4 były identyczne ze źródłowymi. Wszystkie 12 wariantów zdjęć miało deklarowane formaty i wymiary. Dane binarne różniły się od oryginałów mimo `CI=0`. Dla FLAC serwer zadeklarował `audio/x-flac`, a zwrócił `audio/flac`.
-- **Ograniczenia** — Test widoczności bibliotek obejmował tylko katalog główny. Po wyłączeniu zdjęć filmy w tym samym albumie pozostają widoczne. Dostęp do całej biblioteki ogranicz w ustawieniach konta.
+- **Ograniczenia** — Po odebraniu dostępu serwer odrzucił wszystkie siedem zapytań SOAP z wcześniej znanymi identyfikatorami. Sprawdzono metadane biblioteki, albumu i trzech plików oraz obie listy zawartości. Muzyka pozostała dostępna. Po przywróceniu dostępu identyfikatory się nie zmieniły. Nie badano wcześniej wydanych adresów HTTP. Po wyłączeniu zdjęć filmy w tym samym albumie pozostają widoczne. Dostęp do całej biblioteki ogranicz w ustawieniach konta.
 
 ## Repeatable check / Test porównawczy
 

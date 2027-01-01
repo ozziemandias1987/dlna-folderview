@@ -4,15 +4,15 @@
 
 ## View contract
 
-The root shows accessible library names. Use one physical path per library for a predictable tree. Multiple locations in a single library merge at that level. Below it, FolderView uses Jellyfin's indexed children and checks direct physical parent paths. Folder names and video titles come from paths. Files keep extensions by default. Hidden entries, NAS housekeeping directories, virtual categories and placeholders are filtered. Both ordinary Video objects and Movie/Episode objects are supported. Browse order is folders first, then full basename (ordinal case insensitive, ordinal tie break, then ID), before pagination. Clients may override ordering. Use zero-padded prefixes for numeric order.
+The root shows accessible library names. Use one physical path per library for a predictable tree. Multiple locations in a single library merge at that level. Below it, FolderView uses Jellyfin's indexed children and checks direct physical parent paths. Folder and file names below the library root come from paths. The optional extension filter applies only to video files. Hidden entries, NAS housekeeping directories, virtual categories and placeholders are filtered. Both ordinary Video objects and Movie/Episode objects are supported. Browse order is folders first, then full basename (ordinal case insensitive, ordinal tie break, then ID), before pagination. Clients may override ordering. Use zero-padded prefixes for numeric order.
 
-No disk scanner, arbitrary shares, standalone music/photo browsing or DLNA Search. Unindexed files, collapsed folders, grouped versions and virtual seasons cannot reliably reproduce disk layout. Jellyfin Web is unaffected. Paths use native .NET semantics. Linux is the initial target.
+Audio and photo browsing are separate opt-in features. FolderView does not scan disks, browse arbitrary shares or implement DLNA Search. Unindexed files, collapsed folders, grouped versions and virtual seasons cannot reliably reproduce disk layout. Jellyfin Web is unaffected. Paths use native .NET semantics. Linux is the initial target.
 
 ## Implementation and build
 
 PhysicalFolderView handles the tree and checks reachable ancestors for explicit object IDs. FolderViewRules handles names, paths and order. ControlHandler serves Browse. DidlBuilder writes titles and resources. Device matching, playback and server transcoding remain upstream mechanisms. The plugin cannot force QSV or Direct Play. The server and client negotiate playback.
 
-Build in an isolated Linux checkout with .NET 10 SDK, NuGet access, Bash, Python 3 and coreutils. Run `bash build-folderview.sh` for locked plugin restore, Release build, rule tests and manual ZIP under artifacts/. Run `node --input-type=module --check < src/Jellyfin.Plugin.Dlna/Configuration/config.js` for JS syntax. CI builds artifacts without publishing. The main branch preserves upstream history through v14.
+Build in an isolated Linux checkout with .NET 10 SDK, NuGet access, Bash, Python 3.10+ and coreutils. Run `bash build-folderview.sh` for locked plugin restore, Release build, rule tests and manual ZIP under artifacts/. Run `node --input-type=module --check < src/Jellyfin.Plugin.Dlna/Configuration/config.js` for JS syntax. CI builds artifacts without publishing. The main branch preserves upstream history through v14.
 
 ## Compatibility
 
@@ -20,7 +20,7 @@ Plugin GUID 72aab0ae-7dbf-444b-8af0-822a0e074e52. Assembly version 0.4.0.1. Upst
 
 ## 0.4.0 beta.1
 
-The settings panel uses English or Polish based on the document language with a local browser override. The example is a simulated DLNA title. Some TVs display the file extension anyway. No playback, device profile or hierarchy changes since 0.2.0. The plugin GUID and XML filename remain unchanged. Back up the entire previous plugin and configuration before switching.
+The settings panel uses English or Polish based on the document language with a local browser override. The example is a simulated DLNA title. Some TVs display the file extension anyway. The new filters affect which indexed items are listed. They do not replace account permissions. The plugin GUID and XML filename remain unchanged. Back up the entire previous plugin and configuration before switching.
 
 To run UI tests install Python Playwright, install its Chromium headless shell or set CHROMIUM_PATH to an installed Chromium binary, then run `python3 tests/ui.py`. Tests use a mock Jellyfin API. For integration testing use the Polish guide. The banner is included as artwork. Display in Jellyfin's catalog requires a hosted repository entry.
 

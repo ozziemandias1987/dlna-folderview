@@ -57,3 +57,33 @@ W osobnych testach SOAP i HTTP użyto pięciu plików syntetycznych. Poniższe l
 3. Play a movie, an episode and a home video. Check sound and seeking. / Odtwórz film, odcinek i własne nagranie. Sprawdź dźwięk i przewijanie.
 4. Toggle extension hiding and reopen the source. / Zmień ustawienie rozszerzeń i ponownie otwórz źródło.
 5. Record playback mode only when confirmed by Jellyfin. / Podaj tryb odtwarzania tylko po potwierdzeniu w Jellyfin.
+
+## Public catalog installation / Instalacja z publicznego katalogu (2027-01-01)
+
+### FolderView 0.4.0 beta.1 - Jellyfin 12.4.0
+
+Tested on a fresh Ubuntu 24.04 LTS unprivileged LXC installation,
+without GPU passthrough, NAS access or a custom DLNA device profile.
+
+- Public catalog discovery, artwork, metadata and installation: PASS.
+- All four installed DLL checksums: PASS.
+- No configured DLNA user: empty library listing, as intended.
+- SOAP Browse and BrowseMetadata in modes A and D: PASS.
+- Samsung UE65RU7102KXXH, default Samsung Smart TV profile:
+  MP3, FLAC, JPEG, PNG and MP4 playback/display confirmed.
+- Mixed photo/video album browsing: PASS.
+- Plugin uninstall and server restart: PASS.
+- Playback mode was not recorded.
+
+Test wykonano na czystej instalacji Ubuntu 24.04 LTS w kontenerze
+nieuprzywilejowanym, bez GPU, dostepu do NAS i wlasnego profilu DLNA.
+
+- Wykrycie katalogu, grafika, metadane i instalacja: PASS.
+- Sumy kontrolne wszystkich czterech DLL: PASS.
+- Brak przypisanego konta DLNA: pusta lista bibliotek.
+- SOAP Browse i BrowseMetadata w trybach A i D: PASS.
+- Samsung UE65RU7102KXXH, domyslny profil Samsung Smart TV:
+  potwierdzono odtwarzanie MP3, FLAC, MP4 i wyswietlanie JPEG oraz PNG.
+- Przegladanie albumu mieszanego: PASS.
+- Odinstalowanie i restart serwera: PASS.
+- Tryb odtwarzania nie zostal ustalony.

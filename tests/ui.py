@@ -12,7 +12,7 @@ def demo(lang):
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
  for width,lang in [(920,'pl'),(370,'en')]:
-  p=b.new_page(viewport=dict(width=width,height=820))
+  p=b.new_page(viewport=dict(width=width,height=820),locale=lang)
   p.set_content(demo(lang))
   p.wait_for_selector('fieldset:enabled')
   assert p.input_value('#DefaultUserId')=='abcd'
@@ -20,11 +20,24 @@ with sync_playwright() as pw:
   assert p.input_value('#fvLang')==lang
   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
   p.screenshot(path=f'../preview-{lang}.png',full_page=True)
+  assert not p.is_checked('#ShowAudio') and not p.is_checked('#ShowPhotos')
+  assert ('Wyłączenie zdjęć' if lang == 'pl' else 'Turning off photos') in p.inner_text('[data-fv=mediaHint]')
+  p.click('button[type=submit]')
+  assert p.evaluate('cfg.ShowAudio === false && cfg.ShowPhotos === false')
+  p.check('#ShowAudio')
   p.check('#HideFileExtensions')
   assert p.inner_text('#fvExample')=='001.Atlas.2025'
   p.select_option('#fvLang','en')
   p.click('button[type=submit]')
   assert p.evaluate('cfg.HideFileExtensions && cfg.other===7 && cfg.AliveMessageIntervalSeconds===180')
+  assert p.evaluate('cfg.ShowAudio === true && cfg.ShowPhotos === false')
+  p.uncheck('#ShowAudio')
+  p.check('#ShowPhotos')
+  p.click('button[type=submit]')
+  assert p.evaluate('cfg.ShowAudio === false && cfg.ShowPhotos === true')
+  p.check('#ShowAudio')
+  p.click('button[type=submit]')
+  assert p.evaluate('cfg.ShowAudio === true && cfg.ShowPhotos === true')
   assert p.inner_text('#fvStatus')=='Settings saved.'
   p.evaluate("() => {ApiClient.updatePluginConfiguration=async()=>{throw Error()}}")
   p.click('button[type=submit]')
@@ -32,5 +45,5 @@ with sync_playwright() as pw:
   p.click('summary')
   p.fill('#AliveMessageIntervalSeconds','0')
   assert not p.evaluate('document.querySelector("form").checkValidity()')
-  print('PASS',width,lang)
+  print('PASS: settings',width,lang)
  b.close()

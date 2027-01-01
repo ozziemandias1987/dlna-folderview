@@ -8,7 +8,7 @@
 
 Otwórz źródło Jellyfin na telewizorze z DLNA. Filmy znajdziesz po nazwach plików i folderach, które masz już na NAS-ie lub dysku lokalnym. Nie potrzebujesz aplikacji Jellyfin na TV.
 
-**0.3.0 beta.2** · Jellyfin Server 12.4.0 · Linux · Instalacja ręczna
+**0.4.0 beta.1** · Jellyfin Server 12.4.0 · Linux · Instalacja ręczna
 
 ## Co zobaczysz na telewizorze
 
@@ -27,7 +27,7 @@ Najpierw widzisz katalogi, potem luźne pliki. W każdej grupie obowiązuje kole
 - **Nazwy** — Domyślnie zawierają rozszerzenia. Możesz ukryć ostatnie rozszerzenie w tytule DLNA. Niektóre telewizory nadal je wyświetlają.
 - **Odtwarzanie** — Jellyfin nadal obsługuje miniatury, profile urządzeń, Direct Play i transkodowanie. Użycie Quick Sync zależy od konfiguracji serwera i żądania odtwarzacza. Widok w przeglądarce pozostaje bez zmian.
 
-Beta obsługuje przeglądanie wideo. Nie obsługuje osobnych bibliotek muzyki i zdjęć ani wyszukiwania DLNA.
+Eksperymentalna obsługa muzyki i zdjęć jest domyślnie wyłączona. Przed włączeniem każdej opcji ogranicz dostęp konta DLNA do wybranych bibliotek. Wtyczka pokazuje utwory i zdjęcia z indeksu. Okładka albumu nie jest samodzielnym zdjęciem. Ukrywanie rozszerzeń dotyczy tylko wideo. Wyszukiwanie DLNA pozostaje niedostępne.
 
 ## Instalacja ręczna
 
@@ -36,7 +36,7 @@ Beta obsługuje przeglądanie wideo. Nie obsługuje osobnych bibliotek muzyki i 
 1. [Zbuduj paczkę](docs/development.md) lub pobierz artefakt **folderview-manual** z udanego przebiegu **Build and verify** dla tej wersji. W środku znajdziesz ZIP wtyczki.
 2. Zatrzymaj Jellyfin. Zachowaj kopię całej poprzedniej wtyczki oraz pliku `plugins/configurations/Jellyfin.Plugin.Dlna.xml` i katalogu `plugins/configurations/dlna/`, jeśli istnieją.
 3. Przenieś wszystkie stare katalogi wtyczek zawierające `Jellyfin.Plugin.Dlna.dll` **poza drzewo plugins**. Konfigurację zostaw na miejscu. FolderView i oryginalna wtyczka współdzielą nazwy bibliotek DLL i adresy usług. Uruchamiaj tylko jedną z nich.
-4. Rozpakuj ZIP wtyczki do `plugins/DLNA FolderView_0.3.0.2/`. Bezpośrednio w tym katalogu powinny znaleźć się cztery pliki DLL i `meta.json`. Ustaw właściciela jak dla pozostałych wtyczek. Przed startem wykonaj tam `sha256sum -c SHA256SUMS`. Przerwij w razie błędu.
+4. Rozpakuj ZIP wtyczki do `plugins/DLNA FolderView_0.4.0.1/`. Bezpośrednio w tym katalogu powinny znaleźć się cztery pliki DLL i `meta.json`. Ustaw właściciela jak dla pozostałych wtyczek. Przed startem wykonaj tam `sha256sum -c SHA256SUMS`. Przerwij w razie błędu.
 5. Uruchom Jellyfin. W ustawieniach **DLNA FolderView** wybierz domyślnego użytkownika i zapisz zmiany. Otwórz ponownie źródło na TV. Sprawdź foldery, obraz i dźwięk.
 
 **Pusta lista?** Sprawdź skanowanie biblioteki i dostęp użytkownika. UserId w profilu urządzenia ma pierwszeństwo przed kontem domyślnym. Brak prawidłowego konta, konto wyłączone lub administracyjne oznaczają pusty widok.
@@ -45,7 +45,7 @@ Beta obsługuje przeglądanie wideo. Nie obsługuje osobnych bibliotek muzyki i 
 
 ## Zgodność i zgłoszenia
 
-W wersji 0.2.0 sprawdziliśmy odtwarzanie filmów i odcinków na Samsungu UE65RU7102K z indywidualnym profilem spoza paczki. Wersja 0.3.0 beta.2 dodaje polskie i angielskie ustawienia oraz symulację tytułu. Wynik sprawdź na swoim urządzeniu.
+W teście FolderView 0.4.0 beta.1 wbudowana przeglądarka DLNA Samsunga UE65RU7102KXXH odtwarzała wideo, MP3 i FLAC oraz wyświetlała JPEG i PNG. Użyliśmy własnego profilu spoza paczki. Profil domyślny pozostaje niesprawdzony. Zobacz [raport z testów](docs/devices.md).
 
 W zgłoszeniu podaj model TV, wersje serwera i wtyczki, fikcyjny przykład katalogów oraz zaobserwowany wynik. Usuń dane osobowe i dane dostępowe.
 

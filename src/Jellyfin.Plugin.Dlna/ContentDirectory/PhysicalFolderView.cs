@@ -10,11 +10,13 @@ using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Controller.Playlists;
+using ArtistFolder = MediaBrowser.Controller.Entities.Audio.MusicArtist;
+using AudioTrack = MediaBrowser.Controller.Entities.Audio.Audio;
 
 namespace Jellyfin.Plugin.Dlna.ContentDirectory;
 
 /// <summary>
-/// Lists only the user-visible, indexed physical video hierarchy. No filesystem enumeration.
+/// Lists only the user-visible, indexed physical media hierarchy. No filesystem enumeration.
 /// </summary>
 internal sealed class PhysicalFolderView(ILibraryManager libraryManager, User? user)
 {
@@ -23,7 +25,7 @@ internal sealed class PhysicalFolderView(ILibraryManager libraryManager, User? u
     internal static string DisplayName(BaseItem item)
         => item is CollectionFolder or UserRootFolder || string.IsNullOrEmpty(item.Path)
             ? item.Name
-            : FolderViewRules.Title(item.Path, item is Folder, DlnaPlugin.Instance.Configuration.HideFileExtensions);
+            : FolderViewRules.Title(item.Path, item is Folder, item is Video && DlnaPlugin.Instance.Configuration.HideFileExtensions);
 
     internal BaseItem[] Children(BaseItem parent)
     {
@@ -103,9 +105,13 @@ internal sealed class PhysicalFolderView(ILibraryManager libraryManager, User? u
     private static bool IsPhysical(BaseItem item)
         => item.IsFileProtocol
            && !item.IsVirtualItem
-           && item is not (CollectionFolder or UserView or BoxSet or Playlist or IItemByName)
+           && item is not (CollectionFolder or UserView or BoxSet or Playlist)
+           && (item is not IItemByName
+               || (item is ArtistFolder and IHasDualAccess { IsAccessedByName: false } && DlnaPlugin.Instance.Configuration.ShowAudio))
            && item is not ISupportsPlaceHolders { IsPlaceHolder: true }
-           && (item is Folder || item is Video)
+           && (item is Folder or Video
+               || (item is AudioTrack && DlnaPlugin.Instance.Configuration.ShowAudio)
+               || (item is Photo && DlnaPlugin.Instance.Configuration.ShowPhotos))
            && !string.IsNullOrEmpty(item.Path)
            && FolderViewRules.IsMediaName(FolderViewRules.Name(item.Path));
 }

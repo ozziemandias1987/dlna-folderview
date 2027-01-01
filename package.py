@@ -7,8 +7,8 @@ from release import info, asset
 from datetime import datetime, timezone
 meta={k:v for k,v in info.items() if k!='tag'}
 meta.update(status='Active',autoUpdate=False,category='General',
-    overview='Indexed video folders over DLNA',assemblies=[],
-    description='Independent DLNA browser for indexed folders and video filenames.',
+    overview='Indexed media folders over DLNA',assemblies=[],
+    description='Browse indexed video, audio and photos by folder and filename. Audio and photos are opt-in.',
     timestamp=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
 files=['Jellyfin.Plugin.Dlna.dll','Jellyfin.Plugin.Dlna.Model.dll','Jellyfin.Plugin.Dlna.Playback.dll','Rssdp.dll']
 for src in ('DlnaPlugin.cs','Configuration/config.js'):

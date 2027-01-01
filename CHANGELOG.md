@@ -2,6 +2,14 @@
 
 [Device reports](docs/devices.md) · [Upstream credits](NOTICE.md)
 
+## Experimental · 0.4.0 beta.1 (0.4.0.1)
+
+- Add separate switches for indexed tracks and photos. Both default to off.
+- Preserve file extensions for audio and photos.
+- Keep videos visible in mixed albums when photo browsing is off. Restrict library access through the DLNA account.
+- Add 31 browsing checks and run desktop and mobile settings tests in CI.
+- Record [Samsung playback and server checks](docs/devices.md) with a custom device profile.
+
 ## Unreleased · 0.3.0 beta.2 (0.3.0.2)
 
 - Include a dedicated 16:9 card and its imagePath in manual packages. Validate both during packaging.

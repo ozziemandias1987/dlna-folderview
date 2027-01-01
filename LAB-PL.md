@@ -1,4 +1,4 @@
-# DLNA FolderView 0.3.0 beta — test na osobnej instancji
+# DLNA FolderView 0.4.0 beta.1 — test na osobnej instancji
 
 ## Przed instalacją
 
@@ -9,15 +9,21 @@
 ## Instalacja ręczna
 
 1. Przy zatrzymanej usłudze przenieś wszystkie katalogi zawierające Jellyfin.Plugin.Dlna.dll poza drzewo plugins. Dotyczy też prywatnej wersji 0.1.0. Pozostaw configurations na miejscu. Samo przemianowanie starego katalogu w plugins nie wystarczy.
-2. Rozpakuj wyłącznie wewnętrzny DLNA-FolderView-0.3.0-beta.2.zip do nowego podkatalogu plugins/DLNA FolderView_0.3.0.2/. Cztery DLL i meta.json muszą leżeć bezpośrednio w nim. Ustaw właściciela tak jak dla pozostałych wtyczek. W tym katalogu wykonaj `sha256sum -c SHA256SUMS`. Przerwij w razie błędu.
+2. Rozpakuj paczkę wtyczki `DLNA-FolderView-0.4.0-beta.1.zip` do nowego podkatalogu plugins/DLNA FolderView_0.4.0.1/. Cztery DLL i meta.json muszą leżeć bezpośrednio w nim. Ustaw właściciela tak jak dla pozostałych wtyczek. W tym katalogu wykonaj `sha256sum -c SHA256SUMS`. Przerwij w razie błędu.
 3. Uruchom serwer. Sprawdź /health, log ładowania DLNA FolderView, pojedynczy publisher i profil urządzenia. Odśwież panel bez pamięci podręcznej. W ustawieniach DLNA wybierz Default User, zapisz i ponownie otwórz ustawienia. W razie potrzeby zrestartuj usługę i odśwież źródła TV.
 4. UserId w profilu urządzenia ma pierwszeństwo. Bez prawidłowego efektywnego konta lub przy koncie wyłączonym albo administracyjnym oczekujemy pustego widoku. Stary identyfikator z innego serwera może przesłonić wybór. Nie kopiuj cudzej bazy ani profilu z cudzym ID.
+
+## Muzyka i zdjęcia
+
+- Przygotuj osobne biblioteki typu „Muzyka” i „Filmy i zdjęcia”. Użyj testowych plików MP3, FLAC, JPEG, PNG oraz MP4 w tym samym albumie co zdjęcia.
+- Sprawdź wszystkie cztery kombinacje przełączników muzyki i zdjęć. W każdym wariancie film w dostępnym albumie powinien być widoczny. Po restarcie sprawdź zapis ustawień.
+- Poniższy automatyczny test wideo zakłada osobną konfigurację czterech bibliotek.
 
 ## Odbiór
 
 - W istniejącym LAB sprawdź cztery biblioteki, katalogi przed filmami, numerację, zwykłe Video, sezony, miniatury i odtwarzanie z dźwiękiem. Włącz ukrywanie rozszerzeń, sprawdź nazwy z wieloma kropkami, następnie przywróć ustawienie. Przy plikach o wspólnej nazwie lepiej zachować rozszerzenia.
 - Cofnij dostęp konta do jednej biblioteki i sprawdź także wcześniej zapamiętany ObjectID. Sprawdź brak konta, konto wyłączone i administratora przy pustym UserId profilu. Po każdej zmianie otwórz źródło ponownie. W razie ujawnienia niedozwolonych pozycji zatrzymaj test i wycofaj wtyczkę.
-- Dla automatycznego testu na czystej instancji dodaj cztery osobne biblioteki o nazwach identycznych z folderami fixture/. Movies jako filmy, Series jako seriale, Concerts i Other jako domowe nagrania wideo. Zaczekaj na skan 12 plików. Konto powinno widzieć tylko te biblioteki. Pozostaw rozszerzenia widoczne. Z katalogu source uruchom poniższe polecenie po ustawieniu DESCRIPTION_URL na pełny adres HTTP description.xml z logu publishera LAB. Wymagany Python 3 bez opcji -O.
+- Dla automatycznego testu na czystej instancji dodaj cztery osobne biblioteki o nazwach identycznych z folderami fixture/. Movies jako filmy, Series jako seriale, Concerts i Other jako „Filmy i zdjęcia”. Zaczekaj na skan 12 plików. Konto powinno widzieć tylko te biblioteki. Pozostaw rozszerzenia widoczne. Z katalogu source uruchom poniższe polecenie po ustawieniu DESCRIPTION_URL na pełny adres HTTP description.xml z logu publishera LAB. Wymagany Python 3 bez opcji -O.
 
 ```bash
 python3 tests/integration/soap_probe.py "$DESCRIPTION_URL" --confirm-isolated --expected tests/integration/expected-fixture.json

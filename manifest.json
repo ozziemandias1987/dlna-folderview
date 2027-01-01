@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "72aab0ae-7dbf-444b-8af0-822a0e074e52",
+    "name": "DLNA FolderView",
+    "owner": "ozziemandias1987",
+    "category": "General",
+    "description": "Browse indexed video, audio and photos by folder and filename. Audio and photos are opt-in.",
+    "overview": "Indexed media folders over DLNA",
+    "imageUrl": "https://github.com/ozziemandias1987/dlna-folderview/releases/download/v0.4.0-beta.1/folderview.png",
+    "versions": [
+      {
+        "version": "0.4.0.1",
+        "targetAbi": "12.4.0.0",
+        "changelog": "Browse indexed audio tracks and photos in their original folders. Both options are off by default. Turning off photos leaves videos visible in mixed albums. Use DLNA account permissions to restrict whole libraries.",
+        "timestamp": "2027-01-01T08:08:15Z",
+        "sourceUrl": "https://github.com/ozziemandias1987/dlna-folderview/releases/download/v0.4.0-beta.1/DLNA-FolderView-0.4.0-beta.1.zip",
+        "checksum": "4c388e03a3bf6fb23d73789eab4ff09b"
+      }
+    ]
+  }
+]
